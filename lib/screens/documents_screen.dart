@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:open_filex/open_filex.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import '../models/project.dart';
 import '../services/api_service.dart';
@@ -175,8 +176,10 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
     }
   }
 
+  // iOS (and any non-Android platform): the app sandbox Documents folder.
+  // (/tmp is not writable inside the iOS sandbox.)
   Future<Directory> _fallbackDir() async {
-    return Directory('/tmp');
+    return getApplicationDocumentsDirectory();
   }
 
   void _snack(String msg, Color color) {
